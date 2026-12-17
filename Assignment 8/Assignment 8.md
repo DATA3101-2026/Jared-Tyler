@@ -1,18 +1,11 @@
-# Assignment 8
+Assignment 8
+================
 Jared Tyler
-2026-12-17
+17 December 2026
 
 ## Part 1: Heron sightings within the search area
 
-``` r
-bounds <- c(45.55, -64.70, 46.00, -64.25)
-heron <- get_inat_obs(query = "Great Blue Heron", bounds = bounds)
-plot(heron$longitude, heron$latitude)
-#ggsave("./Assignment 8/images/Part 1/without_maps.png")
-
-map("world", add = TRUE, fill = TRUE, col = adjustcolor("lightgrey", alpha.f = 0.5), border="darkgray")
-#ggsave("./Assignment 8/images/Part 1/with_maps.png")
-```
+![](images/BaseRHeronPlot.png)
 
 > In one or two sentences, describe what changed between the original
 > plot we ran last week (without the maps addition) and your new plot
@@ -23,7 +16,7 @@ map("world", add = TRUE, fill = TRUE, col = adjustcolor("lightgrey", alpha.f = 0
 After adding the following line of code,
 
 ``` r
-map("world", add = TRUE, fill = TRUE, col = adjustcolor("lightgrey", alpha.f = 0.5), border="darkgray")
+map("world", add = TRUE, fill = TRUE, col = adjustcolor("lightgrey", alpha.f = 0.5), border = "darkgray")
 ```
 
 it modified my existing plot by adding an overlay of the local geography
@@ -37,10 +30,6 @@ this map).
 
 ![](images/Part%201/without_maps.png) ![](images/Part%201/with_maps.png)
 
-![](images/BaseRHeronPlot.png)
-
-# Base R plot of heron data with limits, labels, **and description** in the gfm file.
-
 ## Part 2: iNaturalist observations in 2026
 
 > Check the earliest date in your 2026 data. If it is not near January
@@ -50,6 +39,21 @@ this map).
 ``` r
 daily |> arrange(observed_on)
 ```
+
+    ## # A tibble: 144 × 2
+    ##    observed_on count
+    ##    <date>      <int>
+    ##  1 2026-04-22     23
+    ##  2 2026-04-25      1
+    ##  3 2026-04-29      5
+    ##  4 2026-04-30      3
+    ##  5 2026-05-01      1
+    ##  6 2026-05-06      1
+    ##  7 2026-05-17      1
+    ##  8 2026-05-18      3
+    ##  9 2026-05-24      5
+    ## 10 2026-05-25      1
+    ## # ℹ 134 more rows
 
 As seen from the above code snippet & output, the earliest date is April
 22. We selected `max_results = 5000` and that’s exactly how many results
@@ -76,6 +80,16 @@ daily |> filter(
 )
 ```
 
+    ## # A tibble: 6 × 2
+    ##   observed_on count
+    ##   <date>      <int>
+    ## 1 2026-09-21    101
+    ## 2 2026-09-22    866
+    ## 3 2026-09-23    548
+    ## 4 2026-09-24    953
+    ## 5 2026-09-25    455
+    ## 6 2026-09-27    144
+
 This turned out even better than expected. It returned only six rows,
 two of which still falling below the obvious peaks.
 
@@ -101,6 +115,8 @@ chart with a secondary axis because I think it’s intuitive to view these
 two weather metrics as a pair, and because I had already learned how to
 setup a secondary axis for my final project.
 
-# Below the figure, write two or three sentences on any pattern you notice between weather and heron sightings, or note that you do not see one.
-
-![](images/Comparative3PanelFigure.png)
+![](images/Comparative3PanelFigure.png) I’m surprised to say that I
+don’t notice any pattern between weather and heron sightings in this
+figure. The weather (both temperature and precipitation) seem to be
+following their usual trends, with nothing more special about that
+late-September period than many others.
